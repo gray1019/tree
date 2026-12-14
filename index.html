@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09182b">
+<title>Merry Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scene"><div class="sky-glow"></div><div class="stars"></div><div class="moon" aria-hidden="true"></div><div class="snowbank"></div></div>
+<main class="stage intro" id="intro"><p class="hint" id="hint">A little Christmas surprise</p><button class="gift-wrap" id="gift" type="button" aria-label="Open the Christmas gift"><span class="gift-glow"></span><span class="box"></span><span class="lid"><span class="bow"></span></span></button><p class="tap">Tap to unwrap</p></main>
+<main class="stage reveal" id="reveal" aria-live="polite"><section class="card"><h1 class="title">Merry<br>Christmas</h1><p class="to" id="to"></p><blockquote class="quote">Wishing you a blessed Christmas filled with peace and joy.</blockquote><p class="from" id="from"></p><div class="actions"><div class="quick-actions"><button class="btn" id="toggleLights" type="button">Switch off the lights ✨</button><button class="btn" id="changeSky" type="button">Sky: Winter night 🌙</button></div><div class="settings" id="snowSettings"><label class="setting"><span>Snow amount <output id="amountValue">60%</output></span><input id="snowAmount" type="range" min="0" max="100" value="60"></label><label class="setting"><span>Snow speed <output id="speedValue">Normal</output></span><input id="snowSpeed" type="range" min="25" max="200" value="100"></label><button class="snow-toggle" id="snowToggle" type="button" aria-pressed="false">Pause snow</button></div></div></section><div class="tree-wrap"><svg id="tree" class="tree-svg" viewBox="0 0 400 540" role="img" aria-label="Red and gold Christmas tree">
+    <defs>
+      <!-- Branch colours (Red & Gold palette) -->
+      <linearGradient id="treeGrad" x1="0" y1="0" x2="1" y2="0.35">
+        <stop offset="0" stop-color="#34a058" />
+        <stop offset="0.55" stop-color="#1f7140" />
+        <stop offset="1" stop-color="#0e4425" />
+      </linearGradient>
+
+      <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a4a24" />
+        <stop offset="0.5" stop-color="#5a341a" />
+        <stop offset="1" stop-color="#3a210f" />
+      </linearGradient>
+
+      <radialGradient id="snowMound" cx="0.5" cy="0.3" r="0.7">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#cdd9f0" />
+      </radialGradient>
+
+      <!-- Shine laid over every ornament -->
+      <radialGradient id="ballShine" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="0.22" stop-color="#ffffff" stop-opacity="0.25" />
+        <stop offset="0.55" stop-color="#000000" stop-opacity="0" />
+        <stop offset="1" stop-color="#000000" stop-opacity="0.5" />
+      </radialGradient>
+
+      <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f7e08a" />
+        <stop offset="1" stop-color="#a8841f" />
+      </linearGradient>
+
+      <!-- Star -->
+      <radialGradient id="starGrad" cx="0.5" cy="0.45" r="0.6">
+        <stop offset="0" stop-color="#fffbe0" />
+        <stop offset="0.45" stop-color="#ffd84a" />
+        <stop offset="1" stop-color="#e0a100" />
+      </radialGradient>
+
+      <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="200" cy="56" r="95">
+        <stop offset="0" stop-color="#ffe9a0" stop-opacity="0.85" />
+        <stop offset="0.3" stop-color="#ffd24a" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#ffc400" stop-opacity="0" />
+      </radialGradient>
+
+      <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="bulbGlow" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="tierShadow" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity="0.35" />
+      </filter>
+    </defs>
+
+    <!-- Layers, back to front (filled by the script below) -->
+    <g id="trunk"></g>
+    <g id="tiers"></g>
+    <g id="wires"></g>
+    <g id="balls"></g>
+    <g id="bulbs"></g>
+    <g id="star"></g>
+  </svg></div><p class="footnote">Warm wishes for the season</p></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
